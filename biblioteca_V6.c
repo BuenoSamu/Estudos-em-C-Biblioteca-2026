@@ -21,41 +21,62 @@ typedef struct
 Livro livros[MAX_LIVROS];
 Usuario usuarios[MAX_USUARIOS];
 
-int menu(){
-int escolha;
-printf(
-    "\n========== MENU ==========\n"
-    "1 - Cadastrar livros\n"
-    "2 - Cadastrar usuarios\n"
-    "3 - Listar livros\n"
-    "4 - Listar usuarios\n"
-    "5 - Buscar livro\n"
-    "6 - Buscar usuario\n"
-    "7 - Alterar estoque\n"
-    "8 - Registrar emprestimo\n"
-    "9 - Encerrar emprestimo\n"
-    "0 - Sair\n"
-    "===========================\n"
-);
+int menu()
+{
+    int escolha;
+
+    printf(
+        "\n========== MENU ==========\n"
+        "1 - Cadastrar livro\n"
+        "2 - Cadastrar usuario\n"
+        "3 - Listar livros\n"
+        "4 - Buscar livro\n"
+        "5 - Emprestar livro\n"
+        "6 - Devolver livro\n"
+        "0 - Sair\n"
+        "==========================\n"
+    );
 
     printf("Escolha uma opcao: ");
     scanf("%d", &escolha);
+
     return escolha;
-    
 }
+
 
 int cadastrarLivro(Livro livros[], int qtdLivros)
 {
     int repetidos;
 
-    while (qtdLivros < MAX_LIVROS)
+    if (qtdLivros >= MAX_LIVROS)
     {
-        printf("\n--- CADASTRE UM LIVRO ---\n");
+        printf("\nLimite de livros atingido!\n");
+        return qtdLivros;
+    }
+
+    printf("\n--- CADASTRAR LIVRO ---\n");
+
+    repetidos = 0;
+
+    printf("Digite o codigo do livro: ");
+    scanf("%d", &livros[qtdLivros].codigo);
+
+    for (int i = 0; i < qtdLivros; i++)
+    {
+        if (livros[qtdLivros].codigo == livros[i].codigo)
+        {
+            repetidos = 1;
+        }
+    }
+
+    while (livros[qtdLivros].codigo <= 0 || repetidos == 1)
+    {
+        printf("Codigo invalido ou repetido!\n");
+        printf("Digite outro codigo: ");
+
+        scanf("%d", &livros[qtdLivros].codigo);
 
         repetidos = 0;
-
-        printf("Digite o codigo do livro que deseja cadastrar: ");
-        scanf("%d", &livros[qtdLivros].codigo);
 
         for (int i = 0; i < qtdLivros; i++)
         {
@@ -64,45 +85,27 @@ int cadastrarLivro(Livro livros[], int qtdLivros)
                 repetidos = 1;
             }
         }
-
-        while (livros[qtdLivros].codigo < 0 || repetidos == 1)
-        {
-            printf("Codigo invalido ou repetido!\n");
-            printf("Por favor, insira um novo codigo: ");
-
-            scanf("%d", &livros[qtdLivros].codigo);
-
-            repetidos = 0;
-
-            for (int i = 0; i < qtdLivros; i++)
-            {
-                if (livros[qtdLivros].codigo == livros[i].codigo)
-                {
-                    repetidos = 1;
-                }
-            }
-        }
-
-        getchar();
-
-        printf("Digite a descricao para esse livro: ");
-        fgets(livros[qtdLivros].descricao, TAM_TEXTO, stdin);
-
-        printf("Digite a quantidade em estoque desse livro: ");
-        scanf("%d", &livros[qtdLivros].estoque);
-
-        while (livros[qtdLivros].estoque < 0)
-        {
-            printf("O estoque nao pode ser menor que 0!\n");
-            printf("Tente novamente: ");
-
-            scanf("%d", &livros[qtdLivros].estoque);
-        }
-
-        qtdLivros++;
-
-        printf("Livro cadastrado com sucesso!\n");
     }
+
+    getchar();
+
+    printf("Digite a descricao do livro: ");
+    fgets(livros[qtdLivros].descricao, TAM_TEXTO, stdin);
+
+    printf("Digite a quantidade em estoque: ");
+    scanf("%d", &livros[qtdLivros].estoque);
+
+    while (livros[qtdLivros].estoque < 0)
+    {
+        printf("O estoque nao pode ser negativo!\n");
+        printf("Digite novamente: ");
+
+        scanf("%d", &livros[qtdLivros].estoque);
+    }
+
+    qtdLivros++;
+
+    printf("Livro cadastrado com sucesso!\n");
 
     return qtdLivros;
 }
@@ -112,14 +115,35 @@ int cadastrarUsuarios(Usuario usuarios[], int qtdUsuarios)
 {
     int repetidos;
 
-    while (qtdUsuarios < MAX_USUARIOS)
+    if (qtdUsuarios >= MAX_USUARIOS)
     {
-        printf("\n--- CADASTRE UM USUARIO ---\n");
+        printf("\nLimite de usuarios atingido!\n");
+        return qtdUsuarios;
+    }
+
+    printf("\n--- CADASTRAR USUARIO ---\n");
+
+    repetidos = 0;
+
+    printf("Digite o codigo do usuario: ");
+    scanf("%d", &usuarios[qtdUsuarios].codigo);
+
+    for (int i = 0; i < qtdUsuarios; i++)
+    {
+        if (usuarios[qtdUsuarios].codigo == usuarios[i].codigo)
+        {
+            repetidos = 1;
+        }
+    }
+
+    while (usuarios[qtdUsuarios].codigo <= 0 || repetidos == 1)
+    {
+        printf("Codigo invalido ou repetido!\n");
+        printf("Digite outro codigo: ");
+
+        scanf("%d", &usuarios[qtdUsuarios].codigo);
 
         repetidos = 0;
-
-        printf("Digite o codigo desse usuario: ");
-        scanf("%d", &usuarios[qtdUsuarios].codigo);
 
         for (int i = 0; i < qtdUsuarios; i++)
         {
@@ -128,36 +152,18 @@ int cadastrarUsuarios(Usuario usuarios[], int qtdUsuarios)
                 repetidos = 1;
             }
         }
-
-        while (usuarios[qtdUsuarios].codigo < 0 || repetidos == 1)
-        {
-            printf("Codigo invalido ou repetido!\n");
-            printf("Por favor, insira um novo codigo: ");
-
-            scanf("%d", &usuarios[qtdUsuarios].codigo);
-
-            repetidos = 0;
-
-            for (int i = 0; i < qtdUsuarios; i++)
-            {
-                if (usuarios[qtdUsuarios].codigo == usuarios[i].codigo)
-                {
-                    repetidos = 1;
-                }
-            }
-        }
-
-        getchar();
-
-        printf("Digite os dados do usuario (Nome, CPF etc): ");
-        fgets(usuarios[qtdUsuarios].dados, TAM_TEXTO, stdin);
-
-        usuarios[qtdUsuarios].codigoLivroEmprestado = -1;
-
-        qtdUsuarios++;
-
-        printf("Usuario cadastrado com sucesso!\n");
     }
+
+    getchar();
+
+    printf("Digite os dados do usuario (Nome, CPF etc): ");
+    fgets(usuarios[qtdUsuarios].dados, TAM_TEXTO, stdin);
+
+    usuarios[qtdUsuarios].codigoLivroEmprestado = -1;
+
+    qtdUsuarios++;
+
+    printf("Usuario cadastrado com sucesso!\n");
 
     return qtdUsuarios;
 }
@@ -169,7 +175,7 @@ void listarTitulos(Livro livros[], int qtdLivros)
 
     if (qtdLivros == 0)
     {
-        printf("Nenhum livro encontrado! Tente novamente mais tarde.\n");
+        printf("Nenhum livro cadastrado!\n");
         return;
     }
 
@@ -183,122 +189,22 @@ void listarTitulos(Livro livros[], int qtdLivros)
 }
 
 
-void buscarLivro(Livro livros[], int qtdLivros)
-{
-    int codigoBuscado;
-    int posicao = -1;
-
-    printf("\n--- BUSCAR LIVRO ---\n");
-
-    if (qtdLivros == 0)
-    {
-        printf("Nenhum livro cadastrado!\n");
-        printf("Cadastre um livro antes de realizar uma busca.\n");
-        return;
-    }
-
-    printf("Digite o codigo do livro que deseja buscar: ");
-    scanf("%d", &codigoBuscado);
-
-    while (codigoBuscado < 0)
-    {
-        printf("Codigo invalido!\n");
-        printf("Digite um codigo valido: ");
-        scanf("%d", &codigoBuscado);
-    }
-
-    for (int i = 0; i < qtdLivros; i++)
-    {
-        if (livros[i].codigo == codigoBuscado)
-        {
-            posicao = i;
-            break;
-        }
-    }
-
-    if (posicao != -1)
-    {
-        printf("\nLivro encontrado!\n");
-        printf("Codigo: %d\n", livros[posicao].codigo);
-        printf("Descricao: %s", livros[posicao].descricao);
-        printf("Estoque: %d\n", livros[posicao].estoque);
-    }
-    else
-    {
-        printf("\nLivro nao encontrado!\n");
-    }
-}
-
-void buscarUsuario(Usuario usuarios[], int qtdUsuarios){
-    int codigoBuscado;
-    int posicao = -1;
-
-    printf("\n --- BUSCAR USUARIOS --- \n");
-
-    if(qtdUsuarios == 0){
-        printf("Nenhum usuario cadastrado! \n");
-        printf("Cadastre um usuario antes de realizar uma busca \n");
-    }
-
-    printf("Digite o codigo do usuario que deseja buscar \n");
-    scanf("%d", &codigoBuscado);
-
-    while (codigoBuscado < 0)
-    {
-        printf("Codigo invalido!\n");
-        printf("Digite um codigo valido: ");
-        scanf("%d", &codigoBuscado);
-    }
-
-    for (int i = 0; i < qtdUsuarios; i++)
-    {
-        if (usuarios[i].codigo == codigoBuscado)
-        {
-            posicao = i;
-            break;
-        }
-    }
-
-    if (posicao != -1)
-    {
-        printf("\nUsuario encontrado!\n");
-        printf("Codigo: %d\n", usuarios[posicao].codigo);
-        printf("Descricao: %s", usuarios[posicao].dados);
-    }
-    else
-    {
-        printf("\nUsuario nao encontrado!\n");
-    }
-}
-
-int calcularQtdExemplares(Livro livros[], int qtdLivros)
-{
-    int total = 0;
-
-    for (int i = 0; i < qtdLivros; i++)
-    {
-        total += livros[i].estoque;
-    }
-
-    return total;
-}
-
-
 void listarUsuarios(Usuario usuarios[], int qtdUsuarios)
 {
     printf("\n--- LISTAR USUARIOS ---\n");
 
     if (qtdUsuarios == 0)
     {
-        printf("Nenhum usuario encontrado! Tente novamente mais tarde.\n");
+        printf("Nenhum usuario cadastrado!\n");
         return;
     }
-    
+
     for (int i = 0; i < qtdUsuarios; i++)
     {
         printf("\nUsuario %d\n", i + 1);
         printf("Codigo: %d\n", usuarios[i].codigo);
         printf("Dados: %s", usuarios[i].dados);
+
         printf(
             "Codigo do livro emprestado: %d\n",
             usuarios[i].codigoLivroEmprestado
@@ -306,17 +212,236 @@ void listarUsuarios(Usuario usuarios[], int qtdUsuarios)
     }
 }
 
-void alterarEstoque(Livro *livro, int valor){
-    livro->estoque = valor;
+
+int buscarLivro(Livro livros[], int qtd, int codigo)
+{
+    for (int i = 0; i < qtd; i++)
+    {
+        if (livros[i].codigo == codigo)
+        {
+            return i;
+        }
+    }
+
+    return -1;
 }
 
-void registrarEmprestimo(Usuario *usuario, int codigoLivro){
-    usuario->codigoLivroEmprestado = codigoLivro;
+
+int buscarUsuario(Usuario usuarios[], int qtd, int codigo)
+{
+    for (int i = 0; i < qtd; i++)
+    {
+        if (usuarios[i].codigo == codigo)
+        {
+            return i;
+        }
+    }
+
+    return -1;
 }
 
-void encerrarEmprestimo(Usuario *usuario){
 
+void pesquisarLivro(Livro livros[], int qtdLivros)
+{
+    int codigo;
+    int indice;
+
+    printf("\n--- BUSCAR LIVRO ---\n");
+
+    if (qtdLivros == 0)
+    {
+        printf("Nenhum livro cadastrado!\n");
+        return;
+    }
+
+    printf("Digite o codigo do livro: ");
+    scanf("%d", &codigo);
+
+    indice = buscarLivro(livros, qtdLivros, codigo);
+
+    if (indice != -1)
+    {
+        printf("\nLivro encontrado!\n");
+        printf("Codigo: %d\n", livros[indice].codigo);
+        printf("Descricao: %s", livros[indice].descricao);
+        printf("Estoque: %d\n", livros[indice].estoque);
+    }
+    else
+    {
+        printf("Livro nao encontrado!\n");
+    }
 }
+
+
+int emprestarLivro(Livro *livro, Usuario *usuario)
+{
+    if (livro == NULL || usuario == NULL)
+    {
+        return 0;
+    }
+
+    if (livro->estoque <= 0)
+    {
+        return 0;
+    }
+
+    if (usuario->codigoLivroEmprestado != -1)
+    {
+        return 0;
+    }
+
+    livro->estoque--;
+
+    usuario->codigoLivroEmprestado = livro->codigo;
+
+    return 1;
+}
+
+
+int devolverLivro(Livro *livro, Usuario *usuario)
+{
+    if (livro == NULL || usuario == NULL)
+    {
+        return 0;
+    }
+
+    if (usuario->codigoLivroEmprestado == -1)
+    {
+        return 0;
+    }
+
+    if (usuario->codigoLivroEmprestado != livro->codigo)
+    {
+        return 0;
+    }
+
+    livro->estoque++;
+
+    usuario->codigoLivroEmprestado = -1;
+
+    return 1;
+}
+
+
+void realizarEmprestimo(
+    Livro livros[],
+    int qtdLivros,
+    Usuario usuarios[],
+    int qtdUsuarios
+)
+{
+    int codigoLivro;
+    int codigoUsuario;
+    int indiceLivro;
+    int indiceUsuario;
+
+    printf("\n--- EMPRESTAR LIVRO ---\n");
+
+    if (qtdLivros == 0 || qtdUsuarios == 0)
+    {
+        printf("Cadastre pelo menos um livro e um usuario!\n");
+        return;
+    }
+
+    printf("Digite o codigo do livro: ");
+    scanf("%d", &codigoLivro);
+
+    printf("Digite o codigo do usuario: ");
+    scanf("%d", &codigoUsuario);
+
+    indiceLivro = buscarLivro(livros, qtdLivros, codigoLivro);
+
+    indiceUsuario = buscarUsuario(usuarios, qtdUsuarios, codigoUsuario);
+
+    if (indiceLivro == -1)
+    {
+        printf("Livro nao encontrado!\n");
+        return;
+    }
+
+    if (indiceUsuario == -1)
+    {
+        printf("Usuario nao encontrado!\n");
+        return;
+    }
+
+    if (emprestarLivro(
+        &livros[indiceLivro],
+        &usuarios[indiceUsuario]
+    ))
+    {
+        printf("\nEmprestimo realizado com sucesso!\n");
+        printf("Estoque atual: %d\n", livros[indiceLivro].estoque);
+    }
+    else
+    {
+        printf("\nNao foi possivel realizar o emprestimo!\n");
+        printf("Verifique o estoque e a situacao do usuario.\n");
+    }
+}
+
+
+void realizarDevolucao(
+    Livro livros[],
+    int qtdLivros,
+    Usuario usuarios[],
+    int qtdUsuarios
+)
+{
+    int codigoUsuario;
+    int indiceUsuario;
+    int indiceLivro;
+    int codigoLivro;
+
+    printf("\n--- DEVOLVER LIVRO ---\n");
+
+    if (qtdUsuarios == 0)
+    {
+        printf("Nenhum usuario cadastrado!\n");
+        return;
+    }
+
+    printf("Digite o codigo do usuario: ");
+    scanf("%d", &codigoUsuario);
+
+    indiceUsuario = buscarUsuario(usuarios, qtdUsuarios, codigoUsuario);
+
+    if (indiceUsuario == -1)
+    {
+        printf("Usuario nao encontrado!\n");
+        return;
+    }
+
+    codigoLivro = usuarios[indiceUsuario].codigoLivroEmprestado;
+
+    if (codigoLivro == -1)
+    {
+        printf("Este usuario nao possui livros emprestados!\n");
+        return;
+    }
+
+    indiceLivro = buscarLivro(livros, qtdLivros, codigoLivro);
+
+    if (indiceLivro == -1)
+    {
+        printf("Livro emprestado nao encontrado!\n");
+        return;
+    }
+
+    if (devolverLivro(
+        &livros[indiceLivro],
+        &usuarios[indiceUsuario]
+    ))
+    {
+        printf("\nDevolucao realizada com sucesso!\n");
+        printf("Estoque atual: %d\n", livros[indiceLivro].estoque);
+    }
+    else
+    {
+        printf("\nNao foi possivel realizar a devolucao!\n");
+    }
+}
+
 
 int main()
 {
@@ -342,38 +467,35 @@ int main()
         }
         else if (escolha == 4)
         {
-            listarUsuarios(usuarios, qtdUsuarios);
+            pesquisarLivro(livros, qtdLivros);
         }
         else if (escolha == 5)
         {
-            buscarLivro(livros, qtdLivros);
+            realizarEmprestimo(
+                livros,
+                qtdLivros,
+                usuarios,
+                qtdUsuarios
+            );
         }
         else if (escolha == 6)
         {
-            buscarUsuario(usuarios, qtdUsuarios);
-        }
-        else if (escolha == 7)
-        {
-            
-        }
-        else if (escolha == 8)
-        {
-            
-        }
-        else if (escolha == 9)
-        {
-          
+            realizarDevolucao(
+                livros,
+                qtdLivros,
+                usuarios,
+                qtdUsuarios
+            );
         }
         else
         {
-            printf("Opcao invalida!\n");
-            printf("Tente novamente.\n");
+            printf("\nOpcao invalida!\n");
         }
 
         escolha = menu();
     }
 
-    printf("Saindo do programa...\n");
+    printf("\nSaindo do programa...\n");
 
     return 0;
 }
